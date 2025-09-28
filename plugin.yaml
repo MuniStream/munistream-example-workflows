@@ -1,0 +1,29 @@
+name: munistream-example-workflows
+version: 1.0.0
+description: Example workflows demonstrating MuniStream operators and patterns
+author: MuniStream Team
+license: MIT
+
+workflows:
+  - module: workflows.document_upload_workflow
+    function: create_document_upload_workflow
+    name: Document Upload with S3
+    description: Complete document upload workflow with S3 storage and approval
+
+  - module: workflows.airflow_integration_workflow
+    function: create_airflow_integration_workflow
+    name: Airflow Integration Example
+    description: Demonstrates integration with Apache Airflow DAGs
+
+  - module: workflows.openproject_integration_workflow
+    function: create_openproject_integration_workflow
+    name: OpenProject Integration
+    description: Demonstrates OpenProject work package creation and team assignment
+
+requirements:
+  - boto3>=1.34.0
+  - aiofiles>=23.2.1
+
+config:
+  s3_enabled: true
+  require_aws_credentials: true
